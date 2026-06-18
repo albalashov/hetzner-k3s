@@ -15,7 +15,7 @@ class Hetzner::Firewall::Find
 
   private def fetch_firewalls
     Retriable.retry(max_attempts: 10, backoff: false, base_interval: 5.seconds) do
-      success, response = hetzner_client.get("/firewalls")
+      success, response = hetzner_client.get("/firewalls", {:name => firewall_name})
 
       if success
         FirewallsList.from_json(response).firewalls
