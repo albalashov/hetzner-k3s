@@ -15,7 +15,7 @@ class Hetzner::Network::Find
 
   private def fetch_networks
     Retriable.retry(max_attempts: 10, backoff: false, base_interval: 5.seconds) do
-      success, response = hetzner_client.get("/networks")
+      success, response = hetzner_client.get("/networks", {:name => network_name})
 
       if success
         NetworksList.from_json(response).networks
